@@ -1,0 +1,92 @@
+[
+  {
+    "label": "[SYNTHETIC] Legitimate password-reset notice (control example)",
+    "from_address": "security@yourbank.example",
+    "from_display": "YourBank Security",
+    "reply_to": "",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "subject": "Security notice: password reset requested",
+    "body_text": "A password reset was requested for your account. If this was not you, contact us through the app. This message contains no links.",
+    "links": [],
+    "attachments": []
+  },
+  {
+    "label": "[SYNTHETIC] Lookalike-domain credential lure",
+    "from_address": "support@yourbank-login.example",
+    "from_display": "YourBank Support Team",
+    "reply_to": "helpdesk@yourbank-login.example",
+    "spf": "fail",
+    "dkim": "fail",
+    "dmarc": "fail",
+    "subject": "Urgent Action Required: Account Suspended",
+    "body_text": "Verify immediately or your account will be closed. Confirm your password within 24 hours.",
+    "links": [
+      {"text": "yourbank.example/login", "url": "https://yourbank-login.example/signin"}
+    ],
+    "attachments": []
+  },
+  {
+    "label": "[SYNTHETIC] Reply-To mismatch with shortened malicious link",
+    "from_address": "billing@example.com",
+    "from_display": "Billing Department",
+    "reply_to": "refunds@totally-different.example.net",
+    "spf": "softfail",
+    "dkim": "none",
+    "dmarc": "none",
+    "subject": "Refund processed — action required",
+    "body_text": "Your refund is ready. Act now to confirm your details.",
+    "links": [
+      {"text": "Claim refund", "url": "https://bit.ly/example-refund"}
+    ],
+    "attachments": []
+  },
+  {
+    "label": "[SYNTHETIC] Suspicious invoice attachment (metadata only)",
+    "from_address": "accounts@supplier.example",
+    "from_display": "Accounts Payable",
+    "reply_to": "",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "subject": "Invoice INV-2026-041 overdue",
+    "body_text": "Please review the attached invoice and confirm payment details.",
+    "links": [],
+    "attachments": [
+      {"filename": "invoice.pdf.exe", "size_bytes": 184320}
+    ]
+  },
+  {
+    "label": "[SYNTHETIC] IP-host link with @ trick",
+    "from_address": "alerts@yourbank.example",
+    "from_display": "YourBank Alerts",
+    "reply_to": "",
+    "spf": "pass",
+    "dkim": "none",
+    "dmarc": "none",
+    "subject": "Unusual sign-in detected",
+    "body_text": "We detected an unusual sign-in. Review it now.",
+    "links": [
+      {"text": "Review sign-in", "url": "https://yourbank.example@198.51.100.77/login"}
+    ],
+    "attachments": []
+  },
+  {
+    "label": "[SYNTHETIC] Legitimate university course notice (control example)",
+    "from_address": "registry@umat.example.edu",
+    "from_display": "University Registry",
+    "reply_to": "",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "subject": "Course registration opens Monday",
+    "body_text": "Registration for the new semester opens Monday via the student portal. No action is required today.",
+    "links": [
+      {"text": "Student portal", "url": "https://umat.example.edu/portal"}
+    ],
+    "attachments": [
+      {"filename": "semester-calendar.pdf", "size_bytes": 51200}
+    ]
+  }
+]
