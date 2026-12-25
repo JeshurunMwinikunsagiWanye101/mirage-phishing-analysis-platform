@@ -1,0 +1,21 @@
+Mirage Phishing Analysis Platform — demonstration (synthetic samples only)
+
+LOGIN analyst -> HTTP 200
+SAMPLE #1 [LIKELY_LEGITIMATE score=0] [SYNTHETIC] Legitimate password-reset notice (control example)
+  indicators: -
+SAMPLE #2 [LIKELY_PHISHING score=135] [SYNTHETIC] Lookalike-domain credential lure
+  indicators: SPF_FAIL,DKIM_FAIL,DMARC_FAIL,LOOKALIKE_DOMAIN,LINK_MISMATCH,URGENCY_LANGUAGE
+SAMPLE #3 [LIKELY_PHISHING score=70] [SYNTHETIC] Reply-To mismatch with shortened malicious link
+  indicators: SPF_WEAK,DKIM_NONE,DMARC_NONE,REPLY_TO_MISMATCH,SHORTENED_URL,URGENCY_LANGUAGE
+SAMPLE #4 [SUSPICIOUS score=30] [SYNTHETIC] Suspicious invoice attachment (metadata only)
+  indicators: DANGEROUS_ATTACHMENT
+SAMPLE #5 [LIKELY_PHISHING score=50] [SYNTHETIC] IP-host link with @ trick
+  indicators: DKIM_NONE,DMARC_NONE,URL_IP_HOST,URL_AT_TRICK,URGENCY_LANGUAGE
+SAMPLE #6 [LIKELY_LEGITIMATE score=0] [SYNTHETIC] Legitimate university course notice (control example)
+  indicators: -
+NOTE analyst conclusion recorded on sample #2
+USER-REPORT workflow: viewer report HTTP 201; viewer create-sample HTTP 403 (expected 403)
+AWARENESS items=4 first='Spot the lookalike domain'
+STATS {"samples": 6, "by_verdict": {"LIKELY_LEGITIMATE": 2, "LIKELY_PHISHING": 3, "SUSPICIOUS": 1}, "user_reports": 1, "awareness_items": 4, "note": "Synthetic samples only; no mail is sent or fetched by this platform."}
+REPORT written: evidence/sample-phishing-report.md (1352 chars)
+DASHBOARD GET / -> HTTP 200 contains_table=True
