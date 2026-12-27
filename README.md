@@ -1,5 +1,7 @@
 # Mirage Phishing Analysis and Security Awareness Platform
 
+[![CI](https://github.com/JeshurunMwinikunsagiWanye101/mirage-phishing-analysis-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/JeshurunMwinikunsagiWanye101/mirage-phishing-analysis-platform/actions/workflows/ci.yml)
+
 **Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security**
 
 Status: **Complete — tested locally (see Testing)**
