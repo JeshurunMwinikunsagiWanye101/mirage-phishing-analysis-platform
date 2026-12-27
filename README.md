@@ -40,6 +40,12 @@ python scripts/run_demo.py
 ```
 Evidence: [evidence/demo-transcript.txt](evidence/demo-transcript.txt) · [evidence/sample-phishing-report.md](evidence/sample-phishing-report.md)
 
+### Screenshot — phishing analysis dashboard (synthetic samples)
+
+![Phishing analysis dashboard — six synthetic samples with risk scores and verdicts (3 likely phishing, 1 suspicious, 2 legitimate controls)](docs/screenshots/dashboard.png)
+
+*Genuine capture from the running application after importing the bundled synthetic email samples.*
+
 ## Testing
 `python -m pytest -q` — results in `evidence/test-results.txt` (regenerated at final verification).
 
