@@ -33,7 +33,7 @@ def main() -> int:
         print(text)
 
     with tempfile.TemporaryDirectory() as tmp:
-        settings = Settings.from_env(root=ROOT, db_path=Path(tmp) / "demo.db")
+        settings = Settings.from_env(root=ROOT, db_path=Path(tmp) / "demo.db", seed_passwords={"admin": "MirageAdmin!2026", "analyst": "MirageAnalyst!2026", "viewer": "MirageViewer!2026"})
         fastapi_app = create_app(settings)
         client = TestClient(fastapi_app)
         login = client.post("/api/auth/login", json={"username": "analyst",

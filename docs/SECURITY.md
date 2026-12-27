@@ -12,3 +12,10 @@
 
 ## Awareness guidance (user-facing summary)
 Check the real sender domain, distrust Reply-To changes and urgency, hover links before clicking, treat unexpected executable-style attachments as hostile, and report through the official flow instead of engaging. Full lessons: `GET /api/awareness`.
+
+## Post-audit hardening (SEC-01/SEC-02)
+
+- No coded default credentials: seed passwords must come from environment variables; create_app fails fast before opening the database if unset.
+- Sessions expire (PHISH_SESSION_TTL_SECONDS, default 28800, bounded 60..604800) and are enforced on every authenticated request; legacy tokens without expiry are rejected.
+- Login throttling: PHISH_LOGIN_MAX_ATTEMPTS consecutive failures (default 5) lock the account for PHISH_LOGIN_LOCKOUT_SECONDS (default 300) with HTTP 429.
+

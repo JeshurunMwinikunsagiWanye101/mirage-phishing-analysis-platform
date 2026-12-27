@@ -1,10 +1,10 @@
-﻿bandit : [tester]	WARNING	nosec encountered (B105), but no failed test on file src\phishing_platform\app.py:137
+﻿bandit : [tester]	WARNING	nosec encountered (B105), but no failed test on file src\phishing_platform\app.py:151
 At line:8 char:163
 + ... ncoding utf8 evidence\lint-results.txt; bandit -r src -q 2>&1 | Out-S ...
 +                                             ~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ([tester]	WARNIN...form\app.py:137:String) [], RemoteException
+    + CategoryInfo          : NotSpecified: ([tester]	WARNIN...form\app.py:151:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-[tester]	WARNING	nosec encountered (B105), but no failed test on file src\phishing_platform\app.py:138
-[tester]	WARNING	nosec encountered (B105), but no failed test on file src\phishing_platform\app.py:137
+[tester]	WARNING	nosec encountered (B105), but no failed test on file src\phishing_platform\app.py:152
+[tester]	WARNING	nosec encountered (B105), but no failed test on file src\phishing_platform\app.py:151
 
