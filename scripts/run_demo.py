@@ -16,11 +16,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import os
+
 from fastapi.testclient import TestClient
 
 from phishing_platform.app import create_app
 from phishing_platform.config import Settings
 
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
 
 def main() -> int:
     evidence = ROOT / "evidence"
@@ -37,15 +51,15 @@ def main() -> int:
         fastapi_app = create_app(settings)
         client = TestClient(fastapi_app)
         login = client.post("/api/auth/login", json={"username": "analyst",
-                                                     "password": "MirageAnalyst!2026"})
-        assert login.status_code == 200, login.text
+                                                     "password": _DEMO_PASSWORDS["analyst"]})
+        _require(login.status_code == 200, login.text)
         headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
         log("LOGIN analyst -> HTTP 200")
 
         created_ids: list[int] = []
         for sample in samples:
             resp = client.post("/api/samples", json=sample, headers=headers)
-            assert resp.status_code == 201, resp.text
+            _require(resp.status_code == 201, resp.text)
             body = resp.json()
             created_ids.append(body["id"])
             codes = ",".join(i["code"] for i in body["indicators"]) or "-"
@@ -58,16 +72,16 @@ def main() -> int:
             "body": "Conclusion (demo): LIKELY_PHISHING — lookalike domain, auth failures, "
                     "link mismatch, urgency language. Recommend user education + block sender "
                     "domain in mail gateway. Synthetic sample; no real mail involved."})
-        assert note.status_code == 201, note.text
+        _require(note.status_code == 201, note.text)
         log(f"NOTE analyst conclusion recorded on sample #{lure_id}")
 
         # User-reporting workflow as a viewer (non-analyst may report)
         vlogin = client.post("/api/auth/login", json={"username": "viewer",
-                                                      "password": "MirageViewer!2026"})
+                                                      "password": _DEMO_PASSWORDS["viewer"]})
         vheaders = {"Authorization": f"Bearer {vlogin.json()['access_token']}"}
         report = client.post(f"/api/samples/{lure_id}/report", headers=vheaders, json={
             "description": "Reported by demo user: looked like a fake bank lure. (synthetic)"})
-        assert report.status_code == 201, report.text
+        _require(report.status_code == 201, report.text)
         denied = client.post("/api/samples", headers=vheaders, json={"label": "viewer cannot create"})
         log(f"USER-REPORT workflow: viewer report HTTP 201; viewer create-sample HTTP {denied.status_code} (expected 403)")
 
@@ -78,7 +92,7 @@ def main() -> int:
         log(f"STATS {json.dumps(stats.json())}")
 
         exported = client.get(f"/api/samples/{lure_id}/report", headers=headers)
-        assert exported.status_code == 200
+        _require(exported.status_code == 200, "demo check failed")
         (evidence / "sample-phishing-report.md").write_text(exported.text, encoding="utf-8")
         log(f"REPORT written: evidence/sample-phishing-report.md ({len(exported.text)} chars)")
 
